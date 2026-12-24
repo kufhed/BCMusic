@@ -8,15 +8,12 @@
 import SwiftUI
 
 struct MusicItemView: View {
-  let imageUrl: String
-  let trackTitle: String
-  let trackArtist: String
-  let trackAlbum: String
+  let track: MusicTrackModel
   var musicItemViewState: MusicItemViewState = .playing
 
   var body: some View {
     HStack(alignment: .center, spacing: 8.0) {
-      AsyncImage(url: URL.init(string: imageUrl)) { phase in
+      AsyncImage(url: URL.init(string: track.artworkUrl100 ?? "")) { phase in
         switch phase {
         case .empty:
           ProgressView()
@@ -31,12 +28,12 @@ struct MusicItemView: View {
       .frame(width: 60, height: 60)
       .clipShape(RoundedRectangle(cornerRadius: 8))
 
-      VStack(spacing: 2) {
-        Text(trackTitle)
+      VStack(alignment: .leading, spacing: 2) {
+        Text(track.trackName ?? "")
           .font(.system(size: 14, weight: .bold))
-        Text(trackArtist)
+        Text(track.artistName ?? "")
           .font(.system(size: 14, weight: .regular))
-        Text(trackAlbum)
+        Text(track.collectionName ?? "")
           .font(.system(size: 14, weight: .thin))
       }
       .padding(.leading, 8)
@@ -47,18 +44,18 @@ struct MusicItemView: View {
       case .playing:
         Image("music_indicator")
           .resizable()
-          .scaledToFit()
+          .scaledToFill()
           .frame(width: 50, height: 30)
       case .idle:
         EmptyView()
       }
     }
-    .padding(.horizontal, 24)
-    .padding(.vertical, 10)
+    .padding(.horizontal, 0)
+    .padding(.vertical, 0)
   }
 }
 
 
 #Preview {
-  MusicItemView(imageUrl: "https://yt3.googleusercontent.com/qVb_uk5JJ-FyTIoESoeL080jtUIIvjdN-aQbRtUTREMMsenXd-txpbgtYaoYi5t3G7h_GBwT79zD5ppkEA=w1425-h1425-l90-rj", trackTitle: "Negoro Angin", trackArtist: "Denny Caknan", trackAlbum: "Negoro Angin", musicItemViewState: .playing)
+  MusicItemView(track: MusicTrackModel(artworkUrl100: "https://yt3.googleusercontent.com/qVb_uk5JJ-FyTIoESoeL080jtUIIvjdN-aQbRtUTREMMsenXd-txpbgtYaoYi5t3G7h_GBwT79zD5ppkEA=w1425-h1425-l90-rj", trackName: "Negoro Angin", artistName: "Denny Caknan", trackId: 324324234, collectionName: "Negoro Angin"), musicItemViewState: .playing)
 }
