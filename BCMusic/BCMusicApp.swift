@@ -11,7 +11,7 @@ import SwiftUI
 struct BCMusicApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+          RootView()
         }
     }
 }
