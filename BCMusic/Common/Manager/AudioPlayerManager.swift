@@ -18,13 +18,18 @@ final class AudioPlayerManager {
   var duration: Double = 1
   var currentState: CurrentPlayViewState = .idle
   
-  private var player: AVPlayer?
+  private var engine: AudioPlayerEngineProtocol?
   private var timeObserver: Any?
   private var endObserver: NSObjectProtocol?
   private var statusObserver: NSKeyValueObservation?
 
-  private init() {
+  init(engine: AudioPlayerEngineProtocol) {
+    self.engine = engine
     configureAudioSession()
+  }
+  
+  convenience init() {
+    self.init(engine: AVAudioPlayerEngine())
   }
 
   private func configureAudioSession() {
@@ -41,28 +46,33 @@ final class AudioPlayerManager {
       self.tracks = playlist
     }
 
-    if currentTrack?.id == track.id, player != nil {
+    if currentTrack?.id == track.id, engine != nil {
       togglePlayPause()
       return
     }
 
     guard let urlString = track.previewUrl,
-          let url = URL(string: urlString) else { return }
+          let url = URL(string: urlString) else {
+      self.stop()
+      currentState = .error
+      return
+    }
+
     currentTrack = track
     setupPlayer(with: url)
-    player?.play()
+    engine?.play()
     currentState = .playing
   }
 
   func togglePlayPause() {
-    guard let player else { return }
+    guard let engine else { return }
     if currentState == .playing {
-      player.pause()
+      engine.pause()
       currentState = .pause
       return
     }
 
-    player.play()
+    engine.play()
     currentState = .playing
   }
 
@@ -81,16 +91,14 @@ final class AudioPlayerManager {
   }
 
   func seek(to second: Double) {
-    guard let player else { return }
-    let target = CMTime(seconds: second, preferredTimescale: CMTimeScale(NSEC_PER_SEC))
-    player.seek(to: target)
+    guard let engine else { return }
+    engine.seek(to: second)
     currentTime = second
   }
 
   func stop() {
-    cleanUpObserver()
-    player?.pause()
-    player = nil
+    engine?.pause()
+    engine = nil
     currentTrack = nil
     currentTime = 0
     duration = 1
@@ -98,61 +106,37 @@ final class AudioPlayerManager {
   }
 
   private func setupPlayer(with url: URL) {
-    cleanUpObserver()
     currentTime = 0
     duration = 1
   
-    let item = AVPlayerItem(url: url)
-    player = AVPlayer(playerItem: item)
-    let interval = CMTime(seconds: 0.5, preferredTimescale: CMTimeScale(NSEC_PER_SEC))
     observePlayerStatus()
-    timeObserver = player?.addPeriodicTimeObserver(forInterval: interval, queue: .main) { [weak self] time in
-      guard let self else { return }
-      Task { @MainActor in
-        self.currentTime = time.seconds
-        if let total = self.player?.currentItem?.duration.seconds, total.isFinite, total > 0 {
-          self.duration = total
-        }
-      }
-    }
-
-    endObserver = NotificationCenter.default.addObserver(forName: AVPlayerItem.didPlayToEndTimeNotification, object: item, queue: .main) { [weak self] _ in
-      guard let self else { return }
-      Task { @MainActor in
-        self.next()
-      }
-    }
+    observeTime()
+    observeEndPlayback()
+    engine?.load(url: url)
   }
 
-  private func observePlayerStatus() {
-    statusObserver = player?.observe(\.timeControlStatus, options: [.new]) { [weak self] player, _ in
-            Task { @MainActor [weak self] in
-                guard let self else { return }
-                switch player.timeControlStatus {
-                case .waitingToPlayAtSpecifiedRate:
-                  self.currentState = .loading
-                case .playing:
-                  self.currentState = .playing
-                case .paused:
-                  self.currentState = .pause
-                @unknown default:
-                  self.currentState = .idle
-                }
-            }
-        }
+  private func observeTime() {
+    engine?.onTimeUpdate = { [weak self] (currentSecond, validTotal) in
+      guard let self else { return }
+      Task { @MainActor in
+        self.currentTime = currentSecond
+        self.duration = validTotal
+      }
+      
+    }
   }
-
-  private func cleanUpObserver() {
-    if let timeObserver {
-      player?.removeTimeObserver(timeObserver)
-      self.timeObserver = nil
-    }
-    if let endObserver {
-      NotificationCenter.default.removeObserver(endObserver)
-      self.endObserver = nil
-    }
   
-    statusObserver?.invalidate()
-    statusObserver = nil
+  private func observePlayerStatus() {
+    engine?.onStatusChange = { [weak self] state in
+      Task { @MainActor [weak self] in
+        self?.currentState = state
+      }
+    }
+  }
+  
+  private func observeEndPlayback() {
+    engine?.onPlaybackEnded = { [weak self] in
+      self?.next()
+    }
   }
 }

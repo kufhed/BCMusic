@@ -15,7 +15,7 @@ final class SearchMusicRepository: SearchMusicRepositoryProtocol {
   
   func searchMusic(term: String) async throws -> SearchMusicResponseEntity {
     do {
-      return try await networkManager.request(.searchMusic(term: term))
+      return try await networkManager.request(Endpoint.searchMusic(term: term))
     } catch {
       throw error
     }

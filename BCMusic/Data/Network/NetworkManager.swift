@@ -9,13 +9,17 @@ import Foundation
 import Alamofire
 
 protocol NetworkManagerProtocol {
-  func request<T: Decodable>(_ endpoint: Endpoint) async throws -> T
+  func request<T: Decodable>(_ endpoint: EndpointProtocol) async throws -> T
 }
 
 class NetworkManager: NetworkManagerProtocol {
-  private let session = Session()
+  private var session = Session()
+
+  init(session: Session = Session()) {
+    self.session = session
+  }
   
-  func request<T: Decodable>(_ endpoint: Endpoint) async throws -> T {
+  func request<T: Decodable>(_ endpoint: EndpointProtocol) async throws -> T {
       guard let url = URL(string: endpoint.urlString) else {
           throw NetworkError.invalidURL
       }

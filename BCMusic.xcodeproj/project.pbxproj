@@ -31,6 +31,7 @@
 		4D0B74AB30DCBC920073ADFD /* BCMusic.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BCMusic.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		4D0B74B830DCBC940073ADFD /* BCMusicTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BCMusicTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		4D0B74C230DCBC940073ADFD /* BCMusicUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BCMusicUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		4D34C96630DD829100421E58 /* BCMusic.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; path = BCMusic.xctestplan; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -87,6 +88,7 @@
 		4D0B74A230DCBC920073ADFD = {
 			isa = PBXGroup;
 			children = (
+				4D34C96630DD829100421E58 /* BCMusic.xctestplan */,
 				4D0B74AD30DCBC920073ADFD /* BCMusic */,
 				4D0B74BB30DCBC940073ADFD /* BCMusicTests */,
 				4D0B74C530DCBC940073ADFD /* BCMusicUITests */,

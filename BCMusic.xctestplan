@@ -1,0 +1,48 @@
+{
+  "configurations" : [
+    {
+      "id" : "1FC6B0E9-793D-4B63-A3E6-91221467BDA8",
+      "name" : "Test Scheme Action",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "codeCoverage" : {
+      "targets" : [
+        {
+          "containerPath" : "container:BCMusic.xcodeproj",
+          "identifier" : "4D0B74AA30DCBC920073ADFD",
+          "name" : "BCMusic"
+        }
+      ]
+    },
+    "performanceAntipatternCheckerEnabled" : true,
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:BCMusic.xcodeproj",
+      "identifier" : "4D0B74AA30DCBC920073ADFD",
+      "name" : "BCMusic"
+    },
+    "testInteropMode" : "complete"
+  },
+  "testTargets" : [
+    {
+      "parallelizable" : false,
+      "target" : {
+        "containerPath" : "container:BCMusic.xcodeproj",
+        "identifier" : "4D0B74B730DCBC940073ADFD",
+        "name" : "BCMusicTests"
+      }
+    },
+    {
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:BCMusic.xcodeproj",
+        "identifier" : "4D0B74C130DCBC940073ADFD",
+        "name" : "BCMusicUITests"
+      }
+    }
+  ],
+  "version" : 1
+}

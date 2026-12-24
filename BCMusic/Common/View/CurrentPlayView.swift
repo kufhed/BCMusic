@@ -17,6 +17,12 @@ struct CurrentPlayView: View {
       switch audioPlayer.currentState {
       case .loading:
         ProgressView()
+      case .error:
+        ContentUnavailableView(
+            "Lagu Tidak Bisa DiPutar",
+            systemImage: "music.note.list",
+            description: Text("Pilih Lagu Lain.")
+        )
       default:
         HStack(alignment: .center, spacing: 80) {
           Button(action: {

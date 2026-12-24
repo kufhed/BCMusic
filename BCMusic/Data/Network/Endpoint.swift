@@ -8,7 +8,14 @@
 import Foundation
 import Alamofire
 
-enum Endpoint {
+protocol EndpointProtocol {
+  var urlString: String { get }
+  var method: HTTPMethod { get }
+  var parameters: Parameters? { get }
+  var encoding: ParameterEncoding { get }
+}
+
+enum Endpoint: EndpointProtocol {
   case searchMusic(term: String)
   
   var urlString: String {

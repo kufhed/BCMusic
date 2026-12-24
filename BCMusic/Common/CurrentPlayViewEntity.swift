@@ -10,4 +10,5 @@ enum CurrentPlayViewState {
   case pause
   case loading
   case idle
+  case error
 }
