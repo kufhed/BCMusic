@@ -10,19 +10,21 @@ import SwiftUI
 struct HomeView: View {
 
   @State private var viewModel: HomeViewModel
-  @State private var seachTex = ""
+  @State private var searchText = ""
 
   init(viewModel: HomeViewModel) {
     self.viewModel = viewModel
-    self.seachTex = seachTex
+    self.searchText = searchText
   }
   
   var body: some View {
     VStack(alignment: .center, spacing: 0) {
       HStack {
-        TextField("Cari Lagu/Artis....",text: $seachTex)
+        TextField("Cari Lagu/Artis....",text: $searchText)
           .onSubmit {
-            
+            Task {
+              await viewModel.fetchMusicList(term: searchText)
+            }
           }
           .padding(.leading, 24)
           .padding(.vertical, 10)
