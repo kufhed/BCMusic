@@ -6,6 +6,10 @@
 	objectVersion = 110;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		4D0B74DA30DCBD1E0073ADFD /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = 4D0B74D930DCBD1E0073ADFD /* Alamofire */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		4D0B74B930DCBC940073ADFD /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -29,9 +33,22 @@
 		4D0B74C230DCBC940073ADFD /* BCMusicUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BCMusicUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		4D0B74E230DCC2220073ADFD /* Exceptions for "BCMusic" folder in "BCMusic" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 4D0B74AA30DCBC920073ADFD /* BCMusic */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		4D0B74AD30DCBC920073ADFD /* BCMusic */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				4D0B74E230DCC2220073ADFD /* Exceptions for "BCMusic" folder in "BCMusic" target */,
+			);
 			path = BCMusic;
 			sourceTree = "<group>";
 		};
@@ -51,6 +68,7 @@
 		4D0B74A830DCBC920073ADFD /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
+				4D0B74DA30DCBD1E0073ADFD /* Alamofire in Frameworks */,
 			);
 		};
 		4D0B74B530DCBC940073ADFD /* Frameworks */ = {
@@ -103,6 +121,9 @@
 				4D0B74AD30DCBC920073ADFD /* BCMusic */,
 			);
 			name = BCMusic;
+			packageProductDependencies = (
+				4D0B74D930DCBD1E0073ADFD /* Alamofire */,
+			);
 			productName = BCMusic;
 			productReference = 4D0B74AB30DCBC920073ADFD /* BCMusic.app */;
 			productType = "com.apple.product-type.application";
@@ -181,6 +202,9 @@
 			);
 			mainGroup = 4D0B74A230DCBC920073ADFD;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				4D0B74D830DCBD1E0073ADFD /* XCRemoteSwiftPackageReference "Alamofire" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 4D0B74AC30DCBC920073ADFD /* Products */;
 			projectDirPath = "";
@@ -371,6 +395,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = BCMusic/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -402,6 +427,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = BCMusic/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -540,6 +566,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		4D0B74D830DCBD1E0073ADFD /* XCRemoteSwiftPackageReference "Alamofire" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Alamofire/Alamofire.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.12.2;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		4D0B74D930DCBD1E0073ADFD /* Alamofire */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4D0B74D830DCBD1E0073ADFD /* XCRemoteSwiftPackageReference "Alamofire" */;
+			productName = Alamofire;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 4D0B74A330DCBC920073ADFD /* Project object */;
 	validationLevel = 1;
