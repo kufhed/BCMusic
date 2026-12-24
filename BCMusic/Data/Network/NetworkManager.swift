@@ -12,14 +12,6 @@ protocol NetworkManagerProtocol {
   func request<T: Decodable>(_ endpoint: Endpoint) async throws -> T
 }
 
-enum NetworkError: Error, Equatable {
-  case invalidURL
-  case noData
-  case errorDecodeJSON
-  case unknownError
-  case networkDisconnected
-}
-
 class NetworkManager: NetworkManagerProtocol {
   private let session = Session()
   

@@ -8,13 +8,12 @@
 import SwiftUI
 
 struct HomeView: View {
-
+  @Environment(AudioPlayerManager.self) private var audioPlayer
   @State private var viewModel: HomeViewModel
   @State private var searchText = ""
 
   init(viewModel: HomeViewModel) {
     self.viewModel = viewModel
-    self.searchText = searchText
   }
   
   var body: some View {
@@ -41,7 +40,11 @@ struct HomeView: View {
       VStack {
         switch viewModel.homeMusicFetchState {
         case .idle:
-          EmptyView()
+          ContentUnavailableView(
+              "Ayo Cari Lagumu",
+              systemImage: "music.note.list",
+              description: Text("Cari lagu favoritmu lewat kolom pencarian di atas.")
+          )
         case .loading:
           List(0..<5, id: \.self) { _ in
             MusicItemView(track: MusicTrackModel(), musicItemViewState: .idle)
@@ -52,15 +55,27 @@ struct HomeView: View {
           .redacted(reason: .placeholder)
         case .success(let tracks):
           List(tracks) { track in
-            MusicItemView(track: track, musicItemViewState: .playing)
-              .listRowBackground(Color.clear)
+            Button(action: {
+              audioPlayer.play(track: track, in: tracks)
+            }, label: {
+              MusicItemView(track: track, musicItemViewState: .playing)
+                .listRowBackground(Color.clear)
+            })
           }
           .listStyle(.plain)
           .scrollContentBackground(.hidden)
         case .empty:
-          ContentUnavailableView("Lagu Tidak Ditemukan", systemImage: "magnifyingglass")
+          ContentUnavailableView(
+              "Lagu Tidak Ditemukan",
+              systemImage: "music.note.list",
+              description: Text("Cari lagu Lain lewat kolom pencarian di atas.")
+          )
         case .failed(let error):
-          ContentUnavailableView("Terjadi Kesalahan", systemImage: "exclamationmark.triangle", description: Text(error.localizedDescription))
+          ContentUnavailableView(
+              "Terjadi Kesalahan",
+              systemImage: "wifi.slash",
+              description: Text(error.showDescription())
+          )
         }
       }
       .frame(maxWidth: .infinity, maxHeight: .infinity)

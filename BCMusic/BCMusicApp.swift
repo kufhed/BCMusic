@@ -13,5 +13,6 @@ struct BCMusicApp: App {
         WindowGroup {
           RootView()
         }
+        .environment(AudioPlayerManager.shared)
     }
 }

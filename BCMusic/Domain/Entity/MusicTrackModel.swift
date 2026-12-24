@@ -12,5 +12,6 @@ struct MusicTrackModel: Identifiable, Codable, Equatable {
   var artistName: String?
   var trackId: Int?
   var collectionName: String?
+  var previewUrl: String?
   var id: Int { (trackId ?? 0) }
 }
