@@ -9,10 +9,10 @@ import SwiftUI
 
 struct HomeView: View {
 
-  @State private var viewModel = HomeViewModel()
+  @State private var viewModel: HomeViewModel
   @State private var seachTex = ""
 
-  init(viewModel: HomeViewModel = HomeViewModel()) {
+  init(viewModel: HomeViewModel) {
     self.viewModel = viewModel
     self.seachTex = seachTex
   }
@@ -31,23 +31,40 @@ struct HomeView: View {
       }
       .background(Color(.systemBackground))
       .overlay(
-          RoundedRectangle(cornerRadius: 10)
-              .stroke(Color.gray.opacity(0.4), lineWidth: 1)
+        RoundedRectangle(cornerRadius: 10)
+          .stroke(Color.gray.opacity(0.4), lineWidth: 1)
       )
       .padding(.horizontal, 24)
-
-      List(viewModel.tracks) { track in
-        MusicItemView(track: track, musicItemViewState: .playing)
-          .contentShape(Rectangle())
-          .onTapGesture {
-            
+      
+      VStack {
+        switch viewModel.homeMusicFetchState {
+        case .idle:
+          EmptyView()
+        case .loading:
+          List(0..<5, id: \.self) { _ in
+            MusicItemView(track: MusicTrackModel(), musicItemViewState: .idle)
+              .listRowBackground(Color.clear)
           }
-          .listRowBackground(Color.clear)
+          .listStyle(.plain)
+          .scrollContentBackground(.hidden)
+          .redacted(reason: .placeholder)
+        case .success(let tracks):
+          List(tracks) { track in
+            MusicItemView(track: track, musicItemViewState: .playing)
+              .listRowBackground(Color.clear)
+          }
+          .listStyle(.plain)
+          .scrollContentBackground(.hidden)
+        case .empty:
+          ContentUnavailableView("Lagu Tidak Ditemukan", systemImage: "magnifyingglass")
+        case .failed(let error):
+          ContentUnavailableView("Terjadi Kesalahan", systemImage: "exclamationmark.triangle", description: Text(error.localizedDescription))
+        }
       }
-      .navigationTitle("BC Music")
-      .scrollContentBackground(.hidden)
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
     .background(Color(.systemBackground))
+    .navigationTitle("BC Music")
     
   }
 }

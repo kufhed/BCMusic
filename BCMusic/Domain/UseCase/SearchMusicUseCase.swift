@@ -6,14 +6,22 @@
 //
 
 protocol SearchMusicUseCaseProtocol {
-  func searchMusic(meta: String) async throws -> SearchMusicResponseEntity
+  func searchMusic(term: String) async throws -> SearchMusicResponseEntity
 }
 
 final class SearchMusicUseCase: SearchMusicUseCaseProtocol {
 
-//  private let repository:
+  private let repository: SearchMusicRepositoryProtocol
+
+  init(repository: SearchMusicRepositoryProtocol = SearchMusicRepository(networkManager: NetworkManager())) {
+    self.repository = repository
+  }
   
-  func searchMusic(meta: String) async throws -> SearchMusicResponseEntity {
-    <#code#>
+  func searchMusic(term: String) async throws -> SearchMusicResponseEntity {
+    do {
+      return try await repository.searchMusic(term: term)
+    } catch {
+      throw error
+    }
   }
 }

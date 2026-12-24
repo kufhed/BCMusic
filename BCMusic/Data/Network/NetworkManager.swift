@@ -12,7 +12,7 @@ protocol NetworkManagerProtocol {
   func request<T: Decodable>(_ endpoint: Endpoint) async throws -> T
 }
 
-enum NetworkError: Error {
+enum NetworkError: Error, Equatable {
   case invalidURL
   case noData
   case errorDecodeJSON

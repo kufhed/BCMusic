@@ -6,7 +6,7 @@
 //
 
 
-struct MusicTrackModel: Identifiable, Codable {
+struct MusicTrackModel: Identifiable, Codable, Equatable {
   var artworkUrl100: String?
   var trackName: String?
   var artistName: String?
