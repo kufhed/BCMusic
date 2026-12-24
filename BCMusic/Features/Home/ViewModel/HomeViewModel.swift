@@ -37,4 +37,8 @@ final class HomeViewModel {
     }
   }
 
+  func createDummyTrack() -> MusicTrackModel {
+    return MusicTrackModel(artworkUrl100: "", trackName: "xxxxxxxxxxxx xxxxxx xxxxx", artistName: "xxxxxxxxxxx xxxxxx", trackId: nil, collectionName: "xxxxxxxxxxx xxxxxx", previewUrl: "xxxxxxxxxxxxx")
+  }
+
 }

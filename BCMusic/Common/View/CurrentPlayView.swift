@@ -19,9 +19,9 @@ struct CurrentPlayView: View {
         ProgressView()
       case .error:
         ContentUnavailableView(
-            "Lagu Tidak Bisa DiPutar",
+            "audio_cant_play",
             systemImage: "music.note.list",
-            description: Text("Pilih Lagu Lain.")
+            description: Text("audio_cant_play_desc")
         )
       default:
         HStack(alignment: .center, spacing: 80) {
@@ -90,6 +90,8 @@ struct CurrentPlayView: View {
     .frame(maxWidth: .infinity)
     .frame(height: 150.0)
     .background(.ultraThinMaterial)
+    .accessibilityElement(children: .contain)
+    .accessibilityIdentifier(BCMusicAccessibility.miniPlayer.rawValue)
   }
 }
 

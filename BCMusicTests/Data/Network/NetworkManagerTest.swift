@@ -56,7 +56,6 @@ struct NetworkManagerTest {
       throw URLError(.notConnectedToInternet)
     }
 
-    let endpoint = EndpointMock.invalidUrl
     await #expect(throws: NetworkError.networkDisconnected) {
       let _: MockResponse = try await sut.request(EndpointMock.validUrl)
     }

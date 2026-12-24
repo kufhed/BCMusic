@@ -19,7 +19,7 @@ struct HomeView: View {
   var body: some View {
     VStack(alignment: .center, spacing: 0) {
       HStack {
-        TextField("Cari Lagu/Artis....",text: $searchText)
+        TextField("search_placeholder",text: $searchText)
           .onSubmit {
             Task {
               await viewModel.fetchMusicList(term: searchText)
@@ -29,6 +29,7 @@ struct HomeView: View {
           .padding(.vertical, 10)
           .contentShape(Rectangle())
           .background(Color(.systemBackground))
+          .accessibilityIdentifier(BCMusicAccessibility.searchTexField.rawValue)
       }
       .background(Color(.systemBackground))
       .overlay(
@@ -41,13 +42,13 @@ struct HomeView: View {
         switch viewModel.homeMusicFetchState {
         case .idle:
           ContentUnavailableView(
-              "Ayo Cari Lagumu",
+              "empty_placeholder_title",
               systemImage: "music.note.list",
-              description: Text("Cari lagu favoritmu lewat kolom pencarian di atas.")
+              description: Text("empty_placeholder_description")
           )
         case .loading:
           List(0..<5, id: \.self) { _ in
-            MusicItemView(track: MusicTrackModel(), musicItemViewState: .idle)
+            MusicItemView(track: viewModel.createDummyTrack(), musicItemViewState: .idle)
               .listRowBackground(Color.clear)
           }
           .listStyle(.plain)
@@ -58,7 +59,7 @@ struct HomeView: View {
             Button(action: {
               audioPlayer.play(track: track, in: tracks)
             }, label: {
-              MusicItemView(track: track, musicItemViewState: .playing)
+              MusicItemView(track: track, musicItemViewState: audioPlayer.currentTrack?.trackId == track.trackId ? .playing: .idle)
                 .listRowBackground(Color.clear)
             })
           }
@@ -66,13 +67,13 @@ struct HomeView: View {
           .scrollContentBackground(.hidden)
         case .empty:
           ContentUnavailableView(
-              "Lagu Tidak Ditemukan",
+              "search_empty_title",
               systemImage: "music.note.list",
-              description: Text("Cari lagu Lain lewat kolom pencarian di atas.")
+              description: Text("search_empty_description")
           )
         case .failed(let error):
           ContentUnavailableView(
-              "Terjadi Kesalahan",
+              "search_error_title",
               systemImage: "wifi.slash",
               description: Text(error.showDescription())
           )
@@ -81,7 +82,7 @@ struct HomeView: View {
       .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
     .background(Color(.systemBackground))
-    .navigationTitle("BC Music")
+    .navigationTitle("app_title")
     
   }
 }
