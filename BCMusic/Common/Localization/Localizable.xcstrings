@@ -54,6 +54,37 @@
         }
       }
     },
+    "error_no_data" : {
+      "extractionState" : "manual"
+    },
+    "error_processing_data" : {
+      "extractionState" : "manual"
+    },
+    "general_error" : {
+      "extractionState" : "manual"
+    },
+    "invalid_url_error" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Something Wrong"
+          }
+        }
+      }
+    },
+    "no_network" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Internet Access"
+          }
+        }
+      }
+    },
     "search_empty_description" : {
       "localizations" : {
         "en" : {
@@ -93,6 +124,9 @@
           }
         }
       }
+    },
+    "Something Wrong" : {
+
     }
   },
   "version" : "1.3"

@@ -19,7 +19,7 @@ struct MusicItemView: View {
           ProgressView()
         case .success(let image):
           image.resizable().scaledToFit()
-        case .failure(let error):
+        case .failure:
           Image(systemName: "music.note").foregroundStyle(.secondary)
         @unknown default:
           Image(systemName: "music.note").foregroundStyle(.secondary)

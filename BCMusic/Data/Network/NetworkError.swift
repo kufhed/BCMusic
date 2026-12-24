@@ -5,6 +5,7 @@
 //  Created by Kukuh Frehadtomo on 24/12/26.
 //
 
+import Foundation
 enum NetworkError: Error, Equatable {
   case invalidURL
   case noData
@@ -15,15 +16,15 @@ enum NetworkError: Error, Equatable {
   func showDescription() -> String {
     switch self {
     case .invalidURL:
-      return "Sistem Tidak dikenal"
+      return String(localized: "invalid_url_error")
     case .noData:
-      return "Data Tidak Tersedia"
+      return String(localized: "invalid_url_error")
     case .errorDecodeJSON:
-      return "Terjadi Kesalahan Data"
+      return String(localized: "invalid_url_error")
     case .unknownError:
-      return "Terjadi Kesalahan"
+      return String(localized: "Something Wrong")
     case .networkDisconnected:
-      return "Jaringan Bermasalah, Silakan Coba lagi"
+      return String(localized: "no_network")
     }
   }
 }
